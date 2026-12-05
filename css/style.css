@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #151821;
+    color: #e8eaf0;
+    font-family: "Noto Sans CJK JP", sans-serif;
+}
+
+/* ヘッダー */
+
+.header {
+    padding: 30px 50px;
+    border-bottom: 1px solid #292e3b;
+}
+
+.logo {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    margin-top: 5px;
+    color: #9299aa;
+    font-size: 13px;
+}
+
+/* メイン */
+
+.main {
+    max-width: 850px;
+    margin: 70px auto;
+    padding: 0 30px;
+}
+
+.search-section h2,
+.results-section h2 {
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+/* 検索モード */
+
+.search-mode {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-button {
+    padding: 12px 22px;
+    border: 1px solid #353b4b;
+    border-radius: 8px;
+    background: #202532;
+    color: #aab0bf;
+    cursor: pointer;
+}
+
+.mode-button.active {
+    border-color: #8b7cff;
+    background: #39335e;
+    color: #ffffff;
+}
+
+/* 検索フォーム */
+
+#search-form {
+    display: flex;
+    gap: 10px;
+}
+
+#search-input {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #353b4b;
+    border-radius: 8px;
+    outline: none;
+    background: #202532;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+#search-input:focus {
+    border-color: #8b7cff;
+}
+
+#search-button {
+    padding: 0 30px;
+    border: none;
+    border-radius: 8px;
+    background: #7868e6;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#search-button:hover {
+    background: #8979f0;
+}
+
+/* 検索結果 */
+
+.results-section {
+    margin-top: 65px;
+}
+
+#search-results {
+    min-height: 150px;
+    padding: 25px;
+    border: 1px solid #292e3b;
+    border-radius: 10px;
+    background: #1b202b;
+}
+
+.empty-message {
+    color: #858c9d;
+    text-align: center;
+    padding: 35px 0;
+}
+
+/* フッター */
+
+.footer {
+    padding: 25px;
+    color: #656d7e;
+    font-size: 12px;
+    text-align: center;
+}

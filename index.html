@@ -2,13 +2,67 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aniscope</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Aniscope</h1>
-    <p>アニメとアニソンを探すデスクトップアプリ</p>
-    
+    <header class="header">
+        <h1 class="logo">Aniscope</h1>
+        <p class="subtitle">Anime & Music Discovery</p>
+    </header>
+
+    <main class="main">
+
+        <section class="search-section">
+
+            <h2>何を探しますか？</h2>
+
+            <div class="search-mode">
+                <button class="mode-button active" data-mode="anime">
+                    アニメから探す
+                </button>
+
+                <button class="mode-button" data-mode="song">
+                    楽曲から探す
+                </button>
+            </div>
+
+            <form id="search-form">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="アニメのタイトルを入力..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="search-button">
+                    検索
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="results-section">
+
+            <h2>検索結果</h2>
+
+            <div id="search-results">
+                <p class="empty-message">
+                    キーワードを入力して検索してください。
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© Aniscope</p>
+    </footer>
+
     <script src="renderer.js"></script>
 </body>
 </html>

@@ -60,71 +60,119 @@ const mockData = [
                 artists: ["RYTHEM"]
             }
         ]
-    }
+    },
+    {
+    anime: "NARUTO -ナルト- 疾風伝",
+    year: 2007,
+    songs: [
+        {
+            type: "OP",
+            number: 1,
+            title: "Hero's Come Back!!",
+            artists: ["nobodyknows+"]
+        },
+        {
+            type: "ED",
+            number: 1,
+            title: "流れ星 ～Shooting Star～",
+            artists: ["HOME MADE 家族"]
+        }
+    ]
+},
+{
+    anime: "BORUTO-ボルト- NARUTO NEXT GENERATIONS",
+    year: 2017,
+    songs: [
+        {
+            type: "OP",
+            number: 1,
+            title: "バトンロード",
+            artists: ["KANA-BOON"]
+        },
+        {
+            type: "ED",
+            number: 1,
+            title: "ドリーミージャーニー",
+            artists: ["the peggies"]
+        }
+    ]
+}
+
+    
 ];
+
+
 
 
 // アニメ情報を検索する関数
 function searchAnime(keyword) {
 
-    // アニメタイトルがキーワードと一致するデータを探す
-    const result = mockData.find(function(item) {
+    // キーワードに一致するアニメをすべて取得
+    const results = mockData.filter(function(item) {
         return item.anime.includes(keyword);
     });
 
-    return result;
+    return results;
 }
 
 // 検索結果を画面に表示する関数
-function displayAnime(animeData) {
+function displayAnime(animeList) {
 
     // 検索結果を初期化
     searchResults.innerHTML = "";
 
-    // アニメのタイトルを表示
-    const title = document.createElement("h3");
-    title.textContent = animeData.anime;
+    // アニメ情報を一作品ずつ取り出す
+    animeList.forEach(function(animeData) {
 
-    // 放送開始年を表示
-    const year = document.createElement("p");
-    year.textContent = `放送開始：${animeData.year}年`;
+        // アニメ情報をまとめる要素
+        const animeItem = document.createElement("div");
 
-    // アニメ情報を検索結果に追加
-    searchResults.appendChild(title);
-    searchResults.appendChild(year);
+        // アニメのタイトルを表示
+        const title = document.createElement("h3");
+        title.textContent = animeData.anime;
 
-    // 楽曲情報を表示する領域を作成
-    const songList = document.createElement("div");
+        // 放送開始年を表示
+        const year = document.createElement("p");
+        year.textContent = `放送開始：${animeData.year}年`;
 
-    // 楽曲データを一つずつ取り出す
-    animeData.songs.forEach(function(song) {
+        // 楽曲情報を表示する領域
+        const songList = document.createElement("div");
 
-        // 楽曲情報をまとめる要素
-        const songItem = document.createElement("div");
+        // 楽曲データを一曲ずつ取り出す
+        animeData.songs.forEach(function(song) {
 
-        // 楽曲の種類と番号
-        const songType = document.createElement("p");
-        songType.textContent = `${song.type} ${song.number}`;
+            // 楽曲情報をまとめる要素
+            const songItem = document.createElement("div");
 
-        // 楽曲タイトル
-        const songTitle = document.createElement("h4");
-        songTitle.textContent = song.title;
+            // 楽曲の種類と番号
+            const songType = document.createElement("p");
+            songType.textContent = `${song.type} ${song.number}`;
 
-        // アーティスト名
-        const artists = document.createElement("p");
-        artists.textContent = song.artists.join(" / ");
+            // 楽曲タイトル
+            const songTitle = document.createElement("h4");
+            songTitle.textContent = song.title;
 
-        // 楽曲情報を追加
-        songItem.appendChild(songType);
-        songItem.appendChild(songTitle);
-        songItem.appendChild(artists);
+            // アーティスト名
+            const artists = document.createElement("p");
+            artists.textContent = song.artists.join(" / ");
 
-        songList.appendChild(songItem);
+            // 楽曲情報を追加
+            songItem.appendChild(songType);
+            songItem.appendChild(songTitle);
+            songItem.appendChild(artists);
+
+            songList.appendChild(songItem);
+
+        });
+
+        // アニメ情報を追加
+        animeItem.appendChild(title);
+        animeItem.appendChild(year);
+        animeItem.appendChild(songList);
+
+        searchResults.appendChild(animeItem);
 
     });
-
-    // 楽曲一覧を検索結果に追加
-    searchResults.appendChild(songList);
 
 }
 
@@ -191,15 +239,15 @@ searchForm.addEventListener("submit", async function(event) {
     // }
 
     // 仮データからアニメ情報を検索
-    const animeData = searchAnime(keyword);
+    const animeList = searchAnime(keyword);
 
     // 検索結果が見つからなかった場合
-    if (!animeData) {
+    if (animeList.length === 0) {
         searchResults.textContent = "該当するアニメが見つかりませんでした。";
         return;
     }
 
     // 検索結果を表示
-    displayAnime(animeData);
+    displayAnime(animeList);
 
 });

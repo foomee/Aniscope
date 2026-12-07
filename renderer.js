@@ -137,11 +137,19 @@ function displayAnime(animeList) {
     // 検索結果を初期化
     searchResults.innerHTML = "";
 
+    // 検索結果の件数を表示
+    const resultCount = document.createElement("p");
+    resultCount.classList.add("result-count");
+    resultCount.textContent = `${animeList.length}件の作品が見つかりました。`;
+
+    searchResults.appendChild(resultCount);
+
     // アニメ情報を一作品ずつ取り出す
     animeList.forEach(function(animeData) {
 
         // アニメ情報をまとめる要素
         const animeItem = document.createElement("div");
+        animeItem.classList.add("anime-item");
 
         // アニメのタイトルを表示
         const title = document.createElement("h3");
@@ -159,6 +167,7 @@ function displayAnime(animeList) {
 
             // 楽曲情報をまとめる要素
             const songItem = document.createElement("div");
+            songItem.classList.add("song-item");
 
             // 楽曲の種類と番号
             const songType = document.createElement("p");
@@ -220,39 +229,39 @@ searchForm.addEventListener("submit", async function(event) {
     // 検索モードに応じて表示を変更
     const modeLabel = mode === "anime" ? "アニメ" : "楽曲";
 
-    // // APIのURLを作成
-    // const params = new URLSearchParams({
-    //     q: keyword,
-    //     include: "animethemes.song.artists"
-    // });
+    // APIのURLを作成
+    const params = new URLSearchParams({
+        q: keyword,
+        include: "animethemes.song.artists"
+    });
 
-    // const url = `https://api.animethemes.moe/anime?${params}`;
+    const url = `https://api.animethemes.moe/anime?${params}`;
 
-    // // APIにリクエストを送信
-    // try {
+    // APIにリクエストを送信
+    try {
 
-    //     const response = await fetch(url);
+        const response = await fetch(url);
 
-    //     // HTTPステータスを確認
-    //     if (!response.ok) {
-    //         throw new Error(`HTTP Error: ${response.status}`);
-    //     }
+        // HTTPステータスを確認
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
 
-    //     // レスポンスをJSONに変換
-    //     const data = await response.json();
+        // レスポンスをJSONに変換
+        const data = await response.json();
 
-    //     // 取得したデータをコンソールに表示
-    //     console.log(data);
+        // 取得したデータをコンソールに表示
+        console.log(data);
 
-    //     searchResults.textContent = `${modeLabel}「${keyword}」のデータを取得しました。`;
+        searchResults.textContent = `${modeLabel}「${keyword}」のデータを取得しました。`;
 
-    // } catch (error) {
+    } catch (error) {
 
-    //     console.error("APIエラー:", error);
+        console.error("APIエラー:", error);
 
-    //     searchResults.textContent = "データの取得に失敗しました。";
+        searchResults.textContent = "データの取得に失敗しました。";
 
-    // }
+    }
 
     // 検索モードに応じて検索処理を切り替える
     let animeList;
@@ -268,6 +277,13 @@ searchForm.addEventListener("submit", async function(event) {
         searchResults.textContent = "該当するデータが見つかりませんでした。";
         return;
     }
+
+    // 検索結果の件数を表示
+    const resultCount = document.createElement("p");
+    resultCount.textContent = `${animeList.length}件の作品が見つかりました。`;
+
+    searchResults.innerHTML = "";
+    searchResults.appendChild(resultCount);
 
     // 検索結果を表示
     displayAnime(animeList);

@@ -122,6 +122,28 @@ body {
     padding: 35px 0;
 }
 
+/* 検索結果の件数 */
+.result-count {
+    margin-bottom: 20px;
+    color: #8b7cff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* アニメ情報 */
+.anime-item {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #353b4b;
+}
+
+/* 楽曲情報 */
+.song-item {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #353b4b;
+}
+
 /* フッター */
 
 .footer {

@@ -6,9 +6,9 @@ Aniscope
 
 ## ③アプリのデプロイURL
 https://github.com/foomee/Aniscope/releases
-※アプリのバージョンとファイル名に書いてあるバージョン名が一致していないかもしれません。
-※Win版はaniscope-x.x.x Setup.exeです。
-※mac版はaniscope-x.x.x-arm64.dmgです。
+- アプリのバージョンとファイル名に書いてあるバージョン名が一致していないかもしれません。
+- Win版はaniscope-x.x.x Setup.exeです。
+- mac版はaniscope-x.x.x-arm64.dmgです。
 
 ## ④アプリのログイン用IDまたはPassword（ある場合）
 今回はありません。

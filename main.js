@@ -1,4 +1,8 @@
 const { app, BrowserWindow } = require("electron");
+
+// Windowsのインストール関連イベントを処理
+if (require("electron-squirrel-startup")) app.quit();
+
 const path = require("path");
 
 // ウィンドウを作成する関数

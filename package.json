@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Anime Music Database Explorer",
   "main": "main.js",
+  "author": "Finn Tsuna",
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",

@@ -115,6 +115,22 @@ function searchAnime(keyword) {
     return results;
 }
 
+// 楽曲情報からアニメを検索する関数
+function searchSong(keyword) {
+
+    // キーワードに一致するアニメを検索
+    const results = mockData.filter(function(item) {
+
+        // 楽曲情報を一曲ずつ確認
+        return item.songs.some(function(song) {
+            return song.title.includes(keyword);
+        });
+
+    });
+
+    return results;
+}
+
 // 検索結果を画面に表示する関数
 function displayAnime(animeList) {
 
@@ -238,12 +254,18 @@ searchForm.addEventListener("submit", async function(event) {
 
     // }
 
-    // 仮データからアニメ情報を検索
-    const animeList = searchAnime(keyword);
+    // 検索モードに応じて検索処理を切り替える
+    let animeList;
+
+    if (mode === "anime") {
+        animeList = searchAnime(keyword);
+    } else {
+        animeList = searchSong(keyword);
+    }
 
     // 検索結果が見つからなかった場合
     if (animeList.length === 0) {
-        searchResults.textContent = "該当するアニメが見つかりませんでした。";
+        searchResults.textContent = "該当するデータが見つかりませんでした。";
         return;
     }
 
